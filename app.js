@@ -26,6 +26,9 @@ for (let select of dropdown) {
   });
 }
 
+window.addEventListener("load", () => {
+  updateExchangeRate();
+});
 const updateFlag = (ele) => {
   let currCode = ele.value;
   let countryCode = countryList[currCode];
@@ -36,7 +39,11 @@ const updateFlag = (ele) => {
 
 button.addEventListener("click", async (event) => {
   event.preventDefault();
-  let amount = document.querySelector(".amount input");
+ updateExchangeRate();
+});
+
+const updateExchangeRate = async () => {
+   let amount = document.querySelector(".amount input");
   let amtValue = amount.value;
 
   if (amtValue === "" || amtValue < 1) {
@@ -57,7 +64,7 @@ button.addEventListener("click", async (event) => {
   let finalAmt = amtValue * rate;
 
   msg.innerText = `${amtValue} ${fromCurr.value} = ${finalAmt} ${toCurr.value}`;
-});
+}
 
 ex.addEventListener("click", (event) => {
     let value = toCurr.value;
